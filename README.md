@@ -25,4 +25,10 @@ Dungeon game thing in Godot
 	- [ ] Animation
 	
 - [ ] Coins
+- [ ] Win and Die
+- [ ] Pause menu
+- [ ] Main menu
+	- [ ] Level select
+	- [ ] Settings
 - [ ] Randomly generated dungeon
+- [ ] Shop and upgrades
