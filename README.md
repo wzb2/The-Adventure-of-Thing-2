@@ -1,2 +1,28 @@
 # The-Adventure-of-Thing-2
 Dungeon game thing in Godot
+
+# ToDo
+- [ ] Payer
+	- [ ] Move and attack and bounce
+	- [ ] HP and stamina
+	
+- [ ] Enemies
+	- [ ] Base class
+		- [ ] Hurt Box
+			- [ ] Pass through
+			- [ ] Bounce
+		- [ ] Can see player
+	- [ ] Spiky
+	- [ ] Big spiky
+	- [ ] Ranged
+		- [ ] Projectile
+	- [ ] Bosses
+		
+- [ ] Dungeon
+	- [ ] Fire and goo tiles
+	- [ ] Door
+		- [ ] Keys
+	- [ ] Animation
+	
+- [ ] Coins
+- [ ] Randomly generated dungeon
