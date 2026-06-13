@@ -6,14 +6,16 @@ const WALK_ANIMATION_THRESHOLD: float = 2
 const WALK_SPEED: float = 8
 const DAMPING: float = 0.8
 
-const MAX_STAMINA: float = 800
+const MAX_STAMINA: float = 1000
 const MIN_ATTACK_STAMINA: float = 60
 const STAMINA_REGEN: float = 3
 
 const ATTACK_SPEED: float = 10
 const ZOOMY_THRESHOLD: float = 125
 const BOUNCE_VELOCITY_THRESHOLD: float = 50
-const BUMP_VELOCITY_MULTIPLIER: float = 1.5
+const BOUNCE_VELOCITY_MULTIPLIER: float = 1.5
+
+const FIRE_DAMAGE: float = 1
 
 const DARK_PARTICLE_OFFSET: float = 0.1723
 const ATTACK_PARTICLE_OFFSET: float = 0.0436
@@ -31,10 +33,12 @@ const FACE_LEFT_FRAME: int = 9
 @onready var outline_sprite: Sprite2D = $Outline
 @onready var trail_particles: GPUParticles2D = $GPUParticles2D
 
-@onready var level: Level = get_parent()
+@onready var level: Level = get_tree().current_scene
 
 var input_vector: Vector2 = Vector2.ZERO
+var velocity_without_floor: Vector2 = Vector2.ZERO
 var attacking: bool = false
+
 var shroud: float = 0:
 	set(val):
 		shroud = max(val, 0)
@@ -44,38 +48,57 @@ var shrouded: bool:
 		return shroud > 0
 
 var max_hp: float = 100
-var hp: float = max_hp
+var hp: float = max_hp:
+	set(val):
+		hp = max(val, 0)
 
 var stamina: float = MAX_STAMINA:
 	set(val):
 		stamina = clamp(val, 0, MAX_STAMINA)
 
+
+
 func _physics_process(_delta: float) -> void:
-	input_vector = Vector2(
-		Input.get_axis("left", "right"),
-		Input.get_axis("forward", "backward")
-	).normalized()
-	
-	velocity += input_vector * WALK_SPEED
-	if Input.is_action_pressed("attack") and stamina > MIN_ATTACK_STAMINA:
-		velocity += input_vector * WALK_SPEED * ATTACK_SPEED
-		stamina -= 50
-	velocity *= DAMPING
-	
-	var collide: bool = move_and_slide()
-	
-	if collide and velocity.length() > BOUNCE_VELOCITY_THRESHOLD:
-		var bounce_vector: Vector2 = get_last_slide_collision().get_normal()
-		var bounced_vel: Vector2 = velocity.bounce(bounce_vector)
-		velocity = bounced_vel * BUMP_VELOCITY_MULTIPLIER
-		
+	movement()
+	do_fire_damage()
 	
 	attacking = velocity.length() > ZOOMY_THRESHOLD
 	stamina += STAMINA_REGEN
 
 
+func movement() -> void:
+	input_vector = Vector2(
+		Input.get_axis("left", "right"),
+		Input.get_axis("forward", "backward")
+	).normalized()
+	
+	var walk_vector: Vector2 = input_vector * WALK_SPEED#(input_vector - Vector2(0, input_vector.x * get_floor_slope())).normalized() * WALK_SPEED * get_floor_speed()
+	
+	velocity_without_floor += walk_vector
+	if Input.is_action_pressed("attack") and input_vector and stamina > MIN_ATTACK_STAMINA:
+		velocity_without_floor += walk_vector * ATTACK_SPEED
+		stamina -= 50
+	velocity_without_floor *= DAMPING
+	
+	var floor_slope: float = get_floor_slope()
+	
+	velocity = (velocity_without_floor - Vector2(0, velocity_without_floor.x * floor_slope)).normalized() * velocity_without_floor.length() * get_floor_speed()
+	
+	var collide: bool = move_and_slide()
+	
+	if collide and velocity_without_floor.length() > BOUNCE_VELOCITY_THRESHOLD:
+		var bounce_vector: Vector2 = get_last_slide_collision().get_normal().rotated(atan(floor_slope))
+		var bounced_vel: Vector2 = velocity_without_floor.bounce(bounce_vector)
+		velocity_without_floor = bounced_vel * BOUNCE_VELOCITY_MULTIPLIER
+
+
+func do_fire_damage() -> void:
+	if randf() < get_floor_fire_chance():
+		hp -= FIRE_DAMAGE
+
+
 func _process(_delta: float) -> void:
-	if velocity.length() > WALK_ANIMATION_THRESHOLD:
+	if velocity_without_floor.length() > WALK_ANIMATION_THRESHOLD:
 		animation_player.play("walk")
 	else:
 		animation_player.play("RESET")
@@ -121,3 +144,15 @@ func get_tilemap_data(data_layer_name: String) -> Variant:
 		return tile_data.get_custom_data(data_layer_name)
 	return null
 	
+
+func get_floor_slope() -> float:
+	var data: Variant = get_tilemap_data("slope")
+	return data if data else 0
+
+func get_floor_fire_chance() -> float:
+	var data: Variant = get_tilemap_data("fire_chance")
+	return data if data else 0
+
+func get_floor_speed() -> Vector2:
+	var data: Variant = get_tilemap_data("speed")
+	return data if data else Vector2.ONE
