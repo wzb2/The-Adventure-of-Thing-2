@@ -2,7 +2,7 @@
 Dungeon game thing in Godot
 
 # ToDo
-- [ ] Payer
+- [ ] Player
 	- [ ] Move and attack and bounce
 	- [ ] HP and stamina
 	
