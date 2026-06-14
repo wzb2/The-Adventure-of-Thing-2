@@ -135,6 +135,9 @@ func _process(_delta: float) -> void:
 				face_sprite.frame = FACE_DOWN_FRAME
 
 
+func damage(amount: float):
+	hp -= amount
+
 
 func get_tilemap_data(data_layer_name: String) -> Variant:
 	var tilemap: TileMapLayer = level.tilemap
