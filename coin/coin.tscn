@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d2l3r3oknpgld"]
+
+[ext_resource type="Script" uid="uid://b5txeiy4esnns" path="res://coin/coin.gd" id="1_el688"]
+[ext_resource type="Texture2D" uid="uid://bntut6mn5bre0" path="res://Images/thing_spritesheet.png" id="1_h8ymi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gt0m5"]
+size = Vector2(6, 6)
+
+[node name="Coin" type="Area2D" unique_id=1183636299]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_el688")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=419130107]
+shape = SubResource("RectangleShape2D_gt0m5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=716360571]
+texture = ExtResource("1_h8ymi")
+hframes = 16
+vframes = 16
+frame = 12

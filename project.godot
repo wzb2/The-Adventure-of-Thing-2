@@ -69,6 +69,13 @@ attack={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Wall"
+2d_physics/layer_2="Player"
+2d_physics/layer_3="Enemies"
+2d_physics/layer_4="Coins"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

@@ -3,7 +3,7 @@ extends CharacterBody2D
 class_name Player
 
 const WALK_ANIMATION_THRESHOLD: float = 2
-const WALK_SPEED: float = 8
+const WALK_SPEED: float = 12
 const DAMPING: float = 0.8
 
 const MAX_STAMINA: float = 1000
@@ -14,6 +14,8 @@ const ATTACK_SPEED: float = 10
 const ZOOMY_THRESHOLD: float = 125
 const BOUNCE_VELOCITY_THRESHOLD: float = 50
 const BOUNCE_VELOCITY_MULTIPLIER: float = 1.5
+
+const ATTACK_DAMAGE: float = 1
 
 const FIRE_DAMAGE: float = 1
 
@@ -32,6 +34,7 @@ const FACE_LEFT_FRAME: int = 9
 @onready var face_sprite: Sprite2D = $Face
 @onready var outline_sprite: Sprite2D = $Outline
 @onready var trail_particles: GPUParticles2D = $GPUParticles2D
+@onready var attack_area: Area2D = $AttackArea
 
 @onready var level: Level = get_tree().current_scene
 
@@ -60,7 +63,8 @@ var stamina: float = MAX_STAMINA:
 
 func _physics_process(_delta: float) -> void:
 	movement()
-	do_fire_damage()
+	take_fire_damage()
+	entity_interactions()
 	
 	attacking = velocity.length() > ZOOMY_THRESHOLD
 	stamina += STAMINA_REGEN
@@ -92,7 +96,15 @@ func movement() -> void:
 		velocity_without_floor = bounced_vel * BOUNCE_VELOCITY_MULTIPLIER
 
 
-func do_fire_damage() -> void:
+func entity_interactions() -> void:
+	for e in attack_area.get_overlapping_bodies():
+		if e is Enemy:
+			if attacking:
+				e.hit(ATTACK_DAMAGE)
+			
+
+
+func take_fire_damage() -> void:
 	if randf() < get_floor_fire_chance():
 		hp -= FIRE_DAMAGE
 

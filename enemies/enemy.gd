@@ -3,7 +3,7 @@ extends CharacterBody2D
 class_name Enemy
 
 @export var solid: bool = false
-@export var death_drop_scene: PackedScene
+@export var death_drop_templates: Array[DeathDropTemplate]
 
 @export var hp: float = 1
 
@@ -23,17 +23,25 @@ var immune: bool:
 func _ready() -> void:
 	add_child(raycast_to_player)
 	
+	raycast_to_player.collision_mask = 1
+	
 	if not solid:
-		collision_layer = 0
+		set_collision_layer_value(1, false)
+		set_collision_layer_value(3, true)
+	else:
+		set_collision_layer_value(1, true)
+		set_collision_layer_value(3, true)
 
 func _physics_process(_delta: float) -> void:
 	show_immunity()
 	
 	if immune:
-		immunity_ticks -= 1
+		remaining_immunity_ticks -= 1
 	else:
 		if hp <= 0:
-			add_sibling(death_drop_scene.instantiate())
+			if death_drop_templates:
+				for i: DeathDropTemplate in death_drop_templates:
+					i.activate(self)
 			queue_free()
 
 
