@@ -38,6 +38,8 @@ const FACE_LEFT_FRAME: int = 9
 
 @onready var level: Level = get_tree().current_scene
 
+var coins: int = 0
+
 var input_vector: Vector2 = Vector2.ZERO
 var velocity_without_floor: Vector2 = Vector2.ZERO
 var attacking: bool = false
@@ -101,6 +103,10 @@ func entity_interactions() -> void:
 		if e is Enemy:
 			if attacking:
 				e.hit(ATTACK_DAMAGE)
+	for e in attack_area.get_overlapping_areas():
+		if e is Coin:
+			coins += e.value
+			e.queue_free()
 			
 
 

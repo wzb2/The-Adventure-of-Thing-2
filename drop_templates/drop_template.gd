@@ -1,7 +1,7 @@
 @abstract
 extends Resource
 
-class_name DeathDropTemplate
+class_name DropTemplate
 
 var scene: PackedScene
 

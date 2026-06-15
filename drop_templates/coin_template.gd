@@ -1,4 +1,4 @@
-extends DeathDropTemplate
+extends DropTemplate
 
 class_name CoinTemplate
 

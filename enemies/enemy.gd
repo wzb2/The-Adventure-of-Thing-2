@@ -3,7 +3,7 @@ extends CharacterBody2D
 class_name Enemy
 
 @export var solid: bool = false
-@export var death_drop_templates: Array[DeathDropTemplate]
+@export var drop_templates: Array[DropTemplate]
 
 @export var hp: float = 1
 
@@ -39,8 +39,8 @@ func _physics_process(_delta: float) -> void:
 		remaining_immunity_ticks -= 1
 	else:
 		if hp <= 0:
-			if death_drop_templates:
-				for i: DeathDropTemplate in death_drop_templates:
+			if drop_templates:
+				for i: DropTemplate in drop_templates:
 					i.activate(self)
 			queue_free()
 

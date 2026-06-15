@@ -61,6 +61,7 @@ anim_offset_max = 0.1723
 size = Vector2(8, 6)
 
 [node name="Player" type="CharacterBody2D" unique_id=1791713254]
+z_index = 1
 collision_layer = 2
 collision_mask = 3
 motion_mode = 1

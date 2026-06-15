@@ -8,7 +8,6 @@ size = Vector2(6, 6)
 
 [node name="Coin" type="Area2D" unique_id=1183636299]
 collision_layer = 8
-collision_mask = 0
 script = ExtResource("1_el688")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=419130107]

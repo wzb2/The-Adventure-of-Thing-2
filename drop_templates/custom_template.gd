@@ -1,4 +1,4 @@
-extends DeathDropTemplate
+extends DropTemplate
 
 class_name CustomTemplate
 
@@ -6,3 +6,4 @@ class_name CustomTemplate
 
 func _init() -> void:
 	scene = spawn_scene
+	

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://xi20ixlin57b"]
+
+[ext_resource type="Script" uid="uid://30pyuq0nnhty" path="res://enemies/spikies/spiky.gd" id="1_40xmy"]
+[ext_resource type="Script" uid="uid://dc26bvtqijwp3" path="res://drop_templates/drop_template.gd" id="2_xrv2h"]
+[ext_resource type="Script" uid="uid://de44ftplpitdp" path="res://drop_templates/custom_ring_template.gd" id="3_xrv2h"]
+[ext_resource type="PackedScene" uid="uid://kpais611avgo" path="res://enemies/spikies/spiky.tscn" id="4_28enb"]
+[ext_resource type="Texture2D" uid="uid://bntut6mn5bre0" path="res://images/thing_spritesheet.png" id="4_o88jc"]
+
+[sub_resource type="Resource" id="Resource_o88jc"]
+script = ExtResource("3_xrv2h")
+spawn_scene = ExtResource("4_28enb")
+metadata/_custom_type_script = "uid://de44ftplpitdp"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lqgfh"]
+size = Vector2(5, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wf0gg"]
+size = Vector2(8, 8)
+
+[node name="BigSpiky" type="CharacterBody2D" unique_id=2094328820 node_paths=PackedStringArray("attack_area", "sprite")]
+motion_mode = 1
+script = ExtResource("1_40xmy")
+attack_area = NodePath("Area2D")
+drop_templates = Array[ExtResource("2_xrv2h")]([SubResource("Resource_o88jc")])
+sprite = NodePath("Sprite2D")
+metadata/_custom_type_script = "uid://cli1l5k4d3imy"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775990967]
+shape = SubResource("RectangleShape2D_lqgfh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=169071553]
+texture = ExtResource("4_o88jc")
+hframes = 16
+vframes = 16
+frame = 37
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1842319824]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1596964632]
+shape = SubResource("RectangleShape2D_wf0gg")
