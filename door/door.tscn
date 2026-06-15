@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bh5looawvgpg5"]
+
+[ext_resource type="Texture2D" uid="uid://bntut6mn5bre0" path="res://images/thing_spritesheet.png" id="1_plcny"]
+[ext_resource type="Script" uid="uid://c8nqfhj8sb6hi" path="res://door/door.gd" id="1_rdd60"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rdd60"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plcny"]
+size = Vector2(10, 10)
+
+[node name="Door" type="StaticBody2D" unique_id=618791971]
+script = ExtResource("1_rdd60")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1470490626]
+shape = SubResource("RectangleShape2D_rdd60")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1310871113]
+texture = ExtResource("1_plcny")
+hframes = 16
+vframes = 16
+frame = 49
+
+[node name="Area2D" type="Area2D" parent="." unique_id=616316210]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2125731088]
+shape = SubResource("RectangleShape2D_plcny")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -10,7 +10,7 @@ const MAX_STAMINA: float = 1000
 const MIN_ATTACK_STAMINA: float = 60
 const STAMINA_REGEN: float = 3
 
-const ATTACK_SPEED: float = 10
+const ATTACK_SPEED: float = 6
 const ZOOMY_THRESHOLD: float = 125
 const BOUNCE_VELOCITY_THRESHOLD: float = 50
 const BOUNCE_VELOCITY_MULTIPLIER: float = 1.5
@@ -35,10 +35,13 @@ const FACE_LEFT_FRAME: int = 9
 @onready var outline_sprite: Sprite2D = $Outline
 @onready var trail_particles: GPUParticles2D = $GPUParticles2D
 @onready var attack_area: Area2D = $AttackArea
+@onready var camera_shake_timer: Timer = $CameraShakeTimer
+@onready var camera: Camera2D = $Camera2D
 
 @onready var level: Level = get_tree().current_scene
 
 var coins: int = 0
+var keys: int = 0
 
 var input_vector: Vector2 = Vector2.ZERO
 var velocity_without_floor: Vector2 = Vector2.ZERO
@@ -96,6 +99,8 @@ func movement() -> void:
 		var bounce_vector: Vector2 = get_last_slide_collision().get_normal().rotated(atan(floor_slope))
 		var bounced_vel: Vector2 = velocity_without_floor.bounce(bounce_vector)
 		velocity_without_floor = bounced_vel * BOUNCE_VELOCITY_MULTIPLIER
+		
+		camera_shake(velocity_without_floor.length() * 0.03)
 
 
 func entity_interactions() -> void:
@@ -103,11 +108,14 @@ func entity_interactions() -> void:
 		if e is Enemy:
 			if attacking:
 				e.hit(ATTACK_DAMAGE)
+				camera_shake(5)
 	for e in attack_area.get_overlapping_areas():
 		if e is Coin:
 			coins += e.value
 			e.queue_free()
-			
+		elif e is Key:
+			keys += 1
+			e.queue_free()
 
 
 func take_fire_damage() -> void:
@@ -177,3 +185,11 @@ func get_floor_fire_chance() -> float:
 func get_floor_speed() -> Vector2:
 	var data: Variant = get_tilemap_data("speed")
 	return data if data else Vector2.ONE
+
+func camera_shake(magnitude: float) -> void:
+	camera.position = Vector2(magnitude, 0).rotated(TAU * randf()) * randf()
+	camera_shake_timer.start()
+
+
+func _on_camera_shake_timer_timeout() -> void:
+	camera.position = Vector2.ZERO

@@ -10,7 +10,7 @@ class_name CoinTemplate
 var rand: float = randf()
 
 func _init() -> void:
-	scene = preload("res://coin/coin.tscn")
+	scene = preload("res://items/coin.tscn")
 
 func activate(caller: Node2D) -> void:
 	spawn_item(caller)

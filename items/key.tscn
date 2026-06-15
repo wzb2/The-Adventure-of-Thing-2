@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://chmduaxnmry8"]
+
+[ext_resource type="Script" uid="uid://my6pmfqbb35h" path="res://items/key.gd" id="1_pbpy4"]
+[ext_resource type="Texture2D" uid="uid://bntut6mn5bre0" path="res://images/thing_spritesheet.png" id="2_gsbl7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_el688"]
+radius = 3.0
+
+[node name="Key" type="Area2D" unique_id=1183636299]
+collision_layer = 8
+script = ExtResource("1_pbpy4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=419130107]
+shape = SubResource("CircleShape2D_el688")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=716360571]
+texture = ExtResource("2_gsbl7")
+hframes = 16
+vframes = 16
+frame = 47

@@ -15,12 +15,12 @@ size = Vector2(5, 5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wf0gg"]
 size = Vector2(6, 6)
 
-[node name="Spiky" type="CharacterBody2D" unique_id=2094328820 node_paths=PackedStringArray("attack_area", "sprite")]
+[node name="Spiky" type="CharacterBody2D" unique_id=2094328820 node_paths=PackedStringArray("sprite", "attack_area")]
 motion_mode = 1
 script = ExtResource("1_wf0gg")
-attack_area = NodePath("Area2D")
 drop_templates = Array[ExtResource("2_3rwa5")]([SubResource("Resource_sjyqs")])
 sprite = NodePath("Sprite2D")
+attack_area = NodePath("Area2D")
 metadata/_custom_type_script = "uid://cli1l5k4d3imy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775990967]

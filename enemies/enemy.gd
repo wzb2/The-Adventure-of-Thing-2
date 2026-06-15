@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 class_name Enemy
 
+@export var has_key: bool = false
+
 @export var solid: bool = false
 @export var drop_templates: Array[DropTemplate]
 
@@ -11,10 +13,17 @@ class_name Enemy
 
 @export var sprite: Sprite2D
 
+@export var soft_push_strength: float = 3
+
+## used for pushing by default
+@export var attack_area: Area2D
+
 @onready var raycast_to_player: RayCast2D = RayCast2D.new()
 @onready var player: Player = get_tree().current_scene.player
 
 var remaining_immunity_ticks: int = 0
+
+var tilemap_load_ticks: int = 6
 
 var immune: bool:
 	get():
@@ -31,8 +40,20 @@ func _ready() -> void:
 	else:
 		set_collision_layer_value(1, true)
 		set_collision_layer_value(3, true)
+	
+	attack_area.collision_layer = 0
+	attack_area.set_collision_mask_value(1, false)
+	attack_area.set_collision_mask_value(2, true)
+	attack_area.set_collision_mask_value(3, true)
+	
+	if has_key:
+		drop_templates.append(preload("res://drop_templates/key_drop.tres"))
+	
 
 func _physics_process(_delta: float) -> void:
+	if tilemap_load_ticks > 0:
+		tilemap_load_ticks -= 1
+	
 	show_immunity()
 	
 	if immune:
@@ -43,6 +64,15 @@ func _physics_process(_delta: float) -> void:
 				for i: DropTemplate in drop_templates:
 					i.activate(self)
 			queue_free()
+	
+	if attack_area:
+		for i: Node2D in attack_area.get_overlapping_bodies():
+			interact_with_other_body(i, _delta)
+
+
+func interact_with_other_body(body: Node2D, delta: float) -> void:
+	if body is Enemy:
+		body.move_and_collide(global_position.direction_to(body.global_position) * delta * soft_push_strength)
 
 
 func show_immunity() -> void:
@@ -53,10 +83,11 @@ func show_immunity() -> void:
 
 
 func can_see_player() -> bool:
-	raycast_to_player.target_position = to_local(player.global_position)
-	raycast_to_player.force_raycast_update()
-	if not raycast_to_player.is_colliding():
-		return true
+	if tilemap_load_ticks == 0:
+		raycast_to_player.target_position = to_local(player.global_position)
+		raycast_to_player.force_raycast_update()
+		if not raycast_to_player.is_colliding():
+			return true
 	return false
 
 

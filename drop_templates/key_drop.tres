@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CustomTemplate" format=3 uid="uid://bj0dvo5p5cbxr"]
+
+[ext_resource type="Script" uid="uid://cqqls57xjdt26" path="res://drop_templates/custom_template.gd" id="1_5tccb"]
+[ext_resource type="PackedScene" uid="uid://chmduaxnmry8" path="res://items/key.tscn" id="2_ni0wx"]
+
+[resource]
+script = ExtResource("1_5tccb")
+spawn_scene = ExtResource("2_ni0wx")
+metadata/_custom_type_script = "uid://cqqls57xjdt26"

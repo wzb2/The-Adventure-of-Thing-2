@@ -2,8 +2,7 @@ extends DropTemplate
 
 class_name CustomTemplate
 
-@export var spawn_scene: PackedScene
-
-func _init() -> void:
-	scene = spawn_scene
-	
+@export var spawn_scene: PackedScene:
+	set(val):
+		spawn_scene = val
+		scene = spawn_scene
