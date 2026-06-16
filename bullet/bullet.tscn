@@ -8,6 +8,7 @@ size = Vector2(2, 2)
 
 [node name="Bullet" type="CharacterBody2D" unique_id=1082506970]
 z_index = -1
+collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_6wip1")
 

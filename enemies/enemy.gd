@@ -32,6 +32,8 @@ var immune: bool:
 func _ready() -> void:
 	add_child(raycast_to_player)
 	
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	
 	raycast_to_player.collision_mask = 1
 	
 	if not solid:
@@ -95,3 +97,15 @@ func hit(damage: float) -> void:
 	if not immune:
 		hp -= damage
 		remaining_immunity_ticks = immunity_ticks
+
+
+func move_and_bounce() -> bool:
+	var collide: bool = move_and_slide()
+	
+	if collide:
+		var bounce_vector: Vector2 = get_last_slide_collision().get_normal()
+		var bounced_vel: Vector2 = velocity.bounce(bounce_vector)
+		
+		velocity = bounced_vel
+	
+	return collide

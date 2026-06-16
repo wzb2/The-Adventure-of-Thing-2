@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dc26bvtqijwp3" path="res://drop_templates/drop_template.gd" id="2_56fdr"]
 [ext_resource type="Script" uid="uid://deli4sq6aid7k" path="res://drop_templates/coin_template.gd" id="3_s1wiv"]
 [ext_resource type="Script" uid="uid://bcf4oi86xyate" path="res://drop_templates/coin_ring_template.gd" id="4_ung4u"]
+[ext_resource type="Script" uid="uid://7yw4kscefijt" path="res://bullet/shooty_thing.gd" id="6_s1wiv"]
 
 [sub_resource type="Resource" id="Resource_7kit7"]
 script = ExtResource("3_s1wiv")
@@ -27,6 +28,7 @@ size = Vector2(8, 8)
 size = Vector2(8, 8)
 
 [node name="Turret" type="CharacterBody2D" unique_id=433579134 node_paths=PackedStringArray("sprite", "attack_area")]
+motion_mode = 1
 script = ExtResource("1_h5043")
 drop_templates = Array[ExtResource("2_56fdr")]([SubResource("Resource_7kit7"), SubResource("Resource_76wqs")])
 sprite = NodePath("Sprite2D")
@@ -48,3 +50,8 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1121949458]
 shape = SubResource("RectangleShape2D_kodyv")
+
+[node name="ShootyThing" type="Node2D" parent="." unique_id=1240495603]
+script = ExtResource("6_s1wiv")
+speed = 4.0
+metadata/_custom_type_script = "uid://7yw4kscefijt"

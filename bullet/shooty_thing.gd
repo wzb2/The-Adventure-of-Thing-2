@@ -9,17 +9,18 @@ const BULLET: PackedScene = preload("res://bullet/bullet.tscn")
 @export var speed: float = 1
 @export var damage: float = 1
 
-@export var chance: float = 0.03
+@export var chance: float = 0.06
 
 @onready var player: Player = get_tree().current_scene.player
 
 var shooting: bool = false
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if shooting:
 		if randf() < chance:
 			var bullet: Bullet = BULLET.instantiate()
 			get_tree().current_scene.add_child(bullet)
+			bullet.global_position = global_position
 			bullet.speed = speed
 			bullet.damage = damage
 			bullet.type = type

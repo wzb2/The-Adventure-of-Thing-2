@@ -32,6 +32,7 @@ func _physics_process(_delta: float) -> void:
 	var collision: KinematicCollision2D = move_and_collide(direction.normalized() * speed)
 	if collision:
 		var collider: Object = collision.get_collider()
-		if collider is Player:
-			collider.damage(damage)
-			queue_free()
+		if collider:
+			if collider is Player:
+				collider.damage(damage)
+		queue_free()

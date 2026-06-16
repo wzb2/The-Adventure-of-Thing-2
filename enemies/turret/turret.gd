@@ -1,9 +1,11 @@
 extends Enemy
 
-@export var view_range: float = 75
-@export var safe_distance: float = 30
-@export var speed: float = 4
-@export var damping: float = 0.8
+@export var view_range: float = 90
+@export var safe_distance: float = 40
+@export var speed: float = 2
+@export var damping: float = 0.97
+
+@onready var shooty_thing: ShootyThing = $ShootyThing
 
 var current_state: State = State.IDLE
 
@@ -14,8 +16,10 @@ func _physics_process(_delta: float) -> void:
 	
 	match current_state:
 		State.IDLE:
+			shooty_thing.shooting = false
 			if global_position.distance_to(player.global_position) < view_range:
 				if can_see_player():
+					shooty_thing.shooting = true
 					current_state = State.STILL
 					
 		State.STILL:
@@ -31,4 +35,4 @@ func _physics_process(_delta: float) -> void:
 	
 	
 	velocity *= damping
-	move_and_slide()
+	move_and_bounce()

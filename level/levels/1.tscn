@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bh5looawvgpg5" path="res://door/door.tscn" id="4_44x8d"]
 [ext_resource type="PackedScene" uid="uid://kpais611avgo" path="res://enemies/spikies/spiky.tscn" id="4_vkbyq"]
 [ext_resource type="PackedScene" uid="uid://xi20ixlin57b" path="res://enemies/spikies/big_spiky.tscn" id="5_ktfr2"]
+[ext_resource type="PackedScene" uid="uid://vwi7rcpp4rcw" path="res://enemies/turret/turret.tscn" id="7_ivpvi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qohg2"]
 texture = ExtResource("2_5gx2l")
@@ -147,3 +148,6 @@ has_key = true
 
 [node name="BigSpiky" parent="." unique_id=1046163521 instance=ExtResource("5_ktfr2")]
 position = Vector2(9.595291, -61.907875)
+
+[node name="Turret" parent="." unique_id=433579134 instance=ExtResource("7_ivpvi")]
+position = Vector2(68, 6)

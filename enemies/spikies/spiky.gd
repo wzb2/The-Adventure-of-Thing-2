@@ -23,4 +23,4 @@ func _physics_process(_delta: float) -> void:
 				current_state = State.IDLE
 	
 	velocity *= damping
-	move_and_slide()
+	move_and_bounce()

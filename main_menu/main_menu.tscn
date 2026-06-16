@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://m1hiv282gws4"]
+
+[ext_resource type="Script" uid="uid://dcjtdqxg3n2wc" path="res://main_menu/main_menu.gd" id="1_oa53l"]
+[ext_resource type="Script" uid="uid://1cvmbsagkh7c" path="res://main_menu/navigation_button.gd" id="2_3f7m4"]
+[ext_resource type="Script" uid="uid://cmdbx54xg4d8j" path="res://main_menu/level_select_button.gd" id="2_d3a7t"]
+[ext_resource type="PackedScene" uid="uid://dc52ie56ax8dg" path="res://level/levels/1.tscn" id="3_3shxk"]
+[ext_resource type="PackedScene" uid="uid://c0ynhhand3bry" path="res://level/levels/tutorial.tscn" id="4_6tl50"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=181776443]
+script = ExtResource("1_oa53l")
+
+[node name="Main" type="Panel" parent="." unique_id=895526503]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Main" unique_id=90042091]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -50.5
+offset_right = 35.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayButton" type="Button" parent="Main/VBoxContainer" unique_id=684076322 node_paths=PackedStringArray("parent_screen", "to")]
+layout_mode = 2
+text = "Play"
+script = ExtResource("2_3f7m4")
+parent_screen = NodePath("../..")
+to = NodePath("../../../ModeSelect")
+metadata/_custom_type_script = "uid://1cvmbsagkh7c"
+
+[node name="SettingsButton" type="Button" parent="Main/VBoxContainer" unique_id=1771032770 node_paths=PackedStringArray("parent_screen", "to")]
+layout_mode = 2
+text = "Settings"
+script = ExtResource("2_3f7m4")
+parent_screen = NodePath("../..")
+to = NodePath("../../../Settings")
+metadata/_custom_type_script = "uid://1cvmbsagkh7c"
+
+[node name="QuitButton" type="Button" parent="Main/VBoxContainer" unique_id=331543457]
+layout_mode = 2
+text = "Quit"
+
+[node name="Settings" type="Panel" parent="." unique_id=1328154885]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Settings" unique_id=175666882]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -50.5
+offset_right = 35.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackButton" type="Button" parent="Settings/VBoxContainer" unique_id=1886782487 node_paths=PackedStringArray("parent_screen", "to")]
+layout_mode = 2
+text = "Back"
+script = ExtResource("2_3f7m4")
+parent_screen = NodePath("../..")
+to = NodePath("../../../Main")
+metadata/_custom_type_script = "uid://1cvmbsagkh7c"
+
+[node name="ModeSelect" type="Panel" parent="." unique_id=1868792378]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ModeSelect" unique_id=510172840]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -50.5
+offset_right = 35.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TutorialButton" type="Button" parent="ModeSelect/VBoxContainer" unique_id=810591634]
+layout_mode = 2
+text = "Tutorial"
+script = ExtResource("2_d3a7t")
+level = ExtResource("4_6tl50")
+metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
+
+[node name="CampaignButton2" type="Button" parent="ModeSelect/VBoxContainer" unique_id=288016738 node_paths=PackedStringArray("parent_screen", "to")]
+layout_mode = 2
+text = "Campaign"
+script = ExtResource("2_3f7m4")
+parent_screen = NodePath("../..")
+to = NodePath("../../../LevelSelect")
+metadata/_custom_type_script = "uid://1cvmbsagkh7c"
+
+[node name="BackButton" type="Button" parent="ModeSelect/VBoxContainer" unique_id=466764869 node_paths=PackedStringArray("parent_screen", "to")]
+layout_mode = 2
+text = "Back"
+script = ExtResource("2_3f7m4")
+parent_screen = NodePath("../..")
+to = NodePath("../../../Main")
+metadata/_custom_type_script = "uid://1cvmbsagkh7c"
+
+[node name="LevelSelect" type="Panel" parent="." unique_id=910038439]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelSelect" unique_id=887096727]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -21.5
+offset_right = 20.0
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelSelectGrid" type="GridContainer" parent="LevelSelect/VBoxContainer" unique_id=2123956144]
+layout_mode = 2
+columns = 8
+
+[node name="LevelSelectButton" type="Button" parent="LevelSelect/VBoxContainer/LevelSelectGrid" unique_id=260450052]
+layout_mode = 2
+text = "1"
+script = ExtResource("2_d3a7t")
+level_name = "Bob"
+level = ExtResource("3_3shxk")
+metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
+
+[node name="LevelSelectButton2" type="Button" parent="LevelSelect/VBoxContainer/LevelSelectGrid" unique_id=1602402302]
+layout_mode = 2
+text = "2"
+script = ExtResource("2_d3a7t")
+metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
+
+[node name="BackButton" type="Button" parent="LevelSelect/VBoxContainer" unique_id=2038499100 node_paths=PackedStringArray("parent_screen", "to")]
+layout_mode = 2
+text = "Back"
+script = ExtResource("2_3f7m4")
+parent_screen = NodePath("../..")
+to = NodePath("../../../ModeSelect")
+metadata/_custom_type_script = "uid://1cvmbsagkh7c"
+
+[connection signal="pressed" from="Main/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
