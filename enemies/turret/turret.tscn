@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://vwi7rcpp4rcw"]
+
+[ext_resource type="Script" uid="uid://dwmheqle7ocpi" path="res://enemies/turret/turret.gd" id="1_h5043"]
+[ext_resource type="Texture2D" uid="uid://bntut6mn5bre0" path="res://images/thing_spritesheet.png" id="2_4k40y"]
+[ext_resource type="Script" uid="uid://dc26bvtqijwp3" path="res://drop_templates/drop_template.gd" id="2_56fdr"]
+[ext_resource type="Script" uid="uid://deli4sq6aid7k" path="res://drop_templates/coin_template.gd" id="3_s1wiv"]
+[ext_resource type="Script" uid="uid://bcf4oi86xyate" path="res://drop_templates/coin_ring_template.gd" id="4_ung4u"]
+
+[sub_resource type="Resource" id="Resource_7kit7"]
+script = ExtResource("3_s1wiv")
+type = 2
+upgrade_chance = 0.0
+upgrade_type = 2
+metadata/_custom_type_script = "uid://deli4sq6aid7k"
+
+[sub_resource type="Resource" id="Resource_76wqs"]
+script = ExtResource("4_ung4u")
+type = 1
+upgrade_chance = 0.005
+upgrade_type = 2
+metadata/_custom_type_script = "uid://bcf4oi86xyate"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mk8bi"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kodyv"]
+size = Vector2(8, 8)
+
+[node name="Turret" type="CharacterBody2D" unique_id=433579134 node_paths=PackedStringArray("sprite", "attack_area")]
+script = ExtResource("1_h5043")
+drop_templates = Array[ExtResource("2_56fdr")]([SubResource("Resource_7kit7"), SubResource("Resource_76wqs")])
+sprite = NodePath("Sprite2D")
+attack_area = NodePath("Area2D")
+metadata/_custom_type_script = "uid://dh2vcvxygpk30"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1684958602]
+shape = SubResource("RectangleShape2D_mk8bi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=857681740]
+texture = ExtResource("2_4k40y")
+hframes = 16
+vframes = 16
+frame = 38
+
+[node name="Area2D" type="Area2D" parent="." unique_id=397627114]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1121949458]
+shape = SubResource("RectangleShape2D_kodyv")

@@ -12,10 +12,10 @@ spawn_scene = ExtResource("4_28enb")
 metadata/_custom_type_script = "uid://de44ftplpitdp"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lqgfh"]
-size = Vector2(5, 5)
+size = Vector2(8, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wf0gg"]
-size = Vector2(8, 8)
+size = Vector2(10, 10)
 
 [node name="BigSpiky" type="CharacterBody2D" unique_id=2094328820 node_paths=PackedStringArray("sprite", "attack_area")]
 motion_mode = 1

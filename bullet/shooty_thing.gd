@@ -1,0 +1,26 @@
+extends Node2D
+
+class_name ShootyThing
+
+const BULLET: PackedScene = preload("res://bullet/bullet.tscn")
+
+@export var type: Bullet.Type = Bullet.Type.RED
+
+@export var speed: float = 1
+@export var damage: float = 1
+
+@export var chance: float = 0.03
+
+@onready var player: Player = get_tree().current_scene.player
+
+var shooting: bool = false
+
+func _physics_process(delta: float) -> void:
+	if shooting:
+		if randf() < chance:
+			var bullet: Bullet = BULLET.instantiate()
+			get_tree().current_scene.add_child(bullet)
+			bullet.speed = speed
+			bullet.damage = damage
+			bullet.type = type
+			bullet.direction = global_position.direction_to(player.global_position)
