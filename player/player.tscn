@@ -79,6 +79,7 @@ vframes = 16
 frame = 7
 
 [node name="Outline" type="Sprite2D" parent="." unique_id=1196102023]
+visible = false
 texture = ExtResource("3_yw30f")
 hframes = 16
 vframes = 16
