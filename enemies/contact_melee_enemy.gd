@@ -10,7 +10,8 @@ class_name ContactMeleeEnemy
 func interact_with_other_body(body: Node2D, delta: float) -> void:
 	super.interact_with_other_body(body, delta)
 	if body is Player:
-		body.move_and_collide(velocity * delta)
-		if randf() < damage_chance:
-			body.velocity_without_floor += velocity * knockback
-			body.damage(damage_amount)
+		if not body.attacking:
+			body.move_and_collide(velocity * delta)
+			if randf() < damage_chance:
+				body.velocity_without_floor += velocity * knockback
+				body.damage(damage_amount)

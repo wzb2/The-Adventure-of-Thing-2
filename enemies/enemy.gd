@@ -4,7 +4,9 @@ class_name Enemy
 
 @export var has_key: bool = false
 
-@export var solid: bool = false
+@export var bouncy: bool = false
+## only does stuff when bouncy is true
+@export var bounce: float = 3
 @export var drop_templates: Array[DropTemplate]
 
 @export var hp: float = 1
@@ -37,12 +39,8 @@ func _ready() -> void:
 	
 	raycast_to_player.collision_mask = 1
 	
-	if not solid:
-		set_collision_layer_value(1, false)
-		set_collision_layer_value(3, true)
-	else:
-		set_collision_layer_value(1, true)
-		set_collision_layer_value(3, true)
+	set_collision_layer_value(1, false)
+	set_collision_layer_value(3, true)
 	
 	attack_area.collision_layer = 0
 	attack_area.set_collision_mask_value(1, false)
@@ -79,6 +77,7 @@ func interact_with_other_body(body: Node2D, delta: float) -> void:
 			if do_soft_push:
 				var noise: Vector2 = Vector2(randf() - 0.5, randf() - 0.5) * 0.01
 				body.move_and_collide(global_position.direction_to(body.global_position + noise) * delta * soft_push_strength)
+		
 
 
 func show_immunity() -> void:
@@ -101,6 +100,8 @@ func hit(damage: float) -> void:
 	if not immune:
 		hp -= damage
 		remaining_immunity_ticks = immunity_ticks
+		if bouncy:
+			player.velocity_without_floor *= -bounce
 
 
 func move_and_bounce() -> bool:

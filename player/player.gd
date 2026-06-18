@@ -15,7 +15,7 @@ const STAMINA_REGEN: float = 3
 const ATTACK_SPEED: float = 6
 const ZOOMY_THRESHOLD: float = 125
 const BOUNCE_VELOCITY_THRESHOLD: float = 50
-const BOUNCE_VELOCITY_MULTIPLIER: float = 1
+const BOUNCE_VELOCITY_MULTIPLIER: float = 1.5
 
 const ATTACK_DAMAGE: float = 1
 
