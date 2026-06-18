@@ -15,6 +15,10 @@ run/main_scene="uid://m1hiv282gws4"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameManager="*uid://dk03mkld3qqbw"
+
 [display]
 
 window/size/viewport_width=240
@@ -85,4 +89,5 @@ attack={
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 anti_aliasing/screen_space_roughness_limiter/enabled=false
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 2d/snap/snap_2d_vertices_to_pixel=true

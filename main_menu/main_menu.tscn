@@ -107,6 +107,7 @@ layout_mode = 2
 text = "Tutorial"
 script = ExtResource("2_d3a7t")
 level = ExtResource("4_6tl50")
+game_mode = 0
 metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
 
 [node name="CampaignButton2" type="Button" parent="ModeSelect/VBoxContainer" unique_id=288016738 node_paths=PackedStringArray("parent_screen", "to")]

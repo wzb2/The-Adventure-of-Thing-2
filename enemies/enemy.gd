@@ -13,6 +13,7 @@ class_name Enemy
 
 @export var sprite: Sprite2D
 
+@export var do_soft_push: bool = true
 @export var soft_push_strength: float = 3
 
 ## used for pushing by default
@@ -73,8 +74,11 @@ func _physics_process(_delta: float) -> void:
 
 
 func interact_with_other_body(body: Node2D, delta: float) -> void:
-	if body is Enemy:
-		body.move_and_collide(global_position.direction_to(body.global_position) * delta * soft_push_strength)
+	if not body == self:
+		if body is Enemy:
+			if do_soft_push:
+				var noise: Vector2 = Vector2(randf() - 0.5, randf() - 0.5) * 0.01
+				body.move_and_collide(global_position.direction_to(body.global_position + noise) * delta * soft_push_strength)
 
 
 func show_immunity() -> void:

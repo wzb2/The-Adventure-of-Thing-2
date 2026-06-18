@@ -6,6 +6,8 @@ const WALK_ANIMATION_THRESHOLD: float = 2
 const WALK_SPEED: float = 12
 const DAMPING: float = 0.8
 
+const COIN_HEALING: float = 50
+
 const MAX_STAMINA: float = 1000
 const MIN_ATTACK_STAMINA: float = 60
 const STAMINA_REGEN: float = 3
@@ -13,7 +15,7 @@ const STAMINA_REGEN: float = 3
 const ATTACK_SPEED: float = 6
 const ZOOMY_THRESHOLD: float = 125
 const BOUNCE_VELOCITY_THRESHOLD: float = 50
-const BOUNCE_VELOCITY_MULTIPLIER: float = 1.5
+const BOUNCE_VELOCITY_MULTIPLIER: float = 1
 
 const ATTACK_DAMAGE: float = 1
 
@@ -112,6 +114,10 @@ func entity_interactions() -> void:
 	for e in attack_area.get_overlapping_areas():
 		if e is Coin:
 			coins += e.value
+			print(coins)
+			if e.type == Coin.Type.MAGIC:
+				max_hp += COIN_HEALING
+				hp = max_hp
 			e.queue_free()
 		elif e is Key:
 			keys += 1

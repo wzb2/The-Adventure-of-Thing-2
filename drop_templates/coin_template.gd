@@ -7,12 +7,13 @@ class_name CoinTemplate
 @export var upgrade_chance: float = 0.05
 @export var upgrade_type: Coin.Type = Coin.Type.SMALL_GOLD
 
-var rand: float = randf()
+var rand: float
 
 func _init() -> void:
 	scene = preload("res://items/coin.tscn")
 
 func activate(caller: Node2D) -> void:
+	rand = randf()
 	spawn_item(caller)
 
 func spawn_item(caller: Node2D) -> Node2D:

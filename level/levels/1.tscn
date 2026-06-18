@@ -149,5 +149,62 @@ has_key = true
 [node name="BigSpiky" parent="." unique_id=1046163521 instance=ExtResource("5_ktfr2")]
 position = Vector2(9.595291, -61.907875)
 
+[node name="BigSpiky2" parent="." unique_id=108521324 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky3" parent="." unique_id=459985848 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky4" parent="." unique_id=1766451847 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky5" parent="." unique_id=1470859978 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky6" parent="." unique_id=1589150884 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky7" parent="." unique_id=39717810 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky8" parent="." unique_id=2073328800 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky9" parent="." unique_id=719901060 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky10" parent="." unique_id=994952699 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky11" parent="." unique_id=1418460547 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky12" parent="." unique_id=1402395830 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky13" parent="." unique_id=978936469 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky14" parent="." unique_id=1547084314 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky15" parent="." unique_id=523314764 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky16" parent="." unique_id=144019051 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky17" parent="." unique_id=944193894 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky18" parent="." unique_id=501207512 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky19" parent="." unique_id=764030931 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
+[node name="BigSpiky20" parent="." unique_id=2000925510 instance=ExtResource("5_ktfr2")]
+position = Vector2(9.595291, -61.907875)
+
 [node name="Turret" parent="." unique_id=433579134 instance=ExtResource("7_ivpvi")]
 position = Vector2(68, 6)

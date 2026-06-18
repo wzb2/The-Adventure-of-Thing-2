@@ -11,7 +11,7 @@ enum Type {SILVER, SMALL_GOLD, BIG_GOLD, MAGIC}
 
 var value: int:
 	get():
-		return type**2
+		return (type + 1)**2
 
 @onready var sprite: Sprite2D = $Sprite2D
 

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dnurrbjtylgot"]
+
+[ext_resource type="Script" uid="uid://c104xiorl4sqv" path="res://exit/exit.gd" id="1_x8g7d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i26bg"]
+size = Vector2(8, 8)
+
+[sub_resource type="Gradient" id="Gradient_i26bg"]
+offsets = PackedFloat32Array(0.15642458, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x8g7d"]
+gradient = SubResource("Gradient_i26bg")
+width = 16
+height = 8
+
+[node name="Exit" type="Area2D" unique_id=1308997962]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_x8g7d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2077621863]
+shape = SubResource("RectangleShape2D_i26bg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1553122636]
+position = Vector2(0, -4)
+rotation = -1.5707964
+texture = SubResource("GradientTexture2D_x8g7d")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

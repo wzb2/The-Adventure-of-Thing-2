@@ -7,6 +7,7 @@
 radius = 3.0
 
 [node name="Coin" type="Area2D" unique_id=1183636299]
+z_index = -1
 collision_layer = 8
 script = ExtResource("1_el688")
 
