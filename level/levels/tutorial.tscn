@@ -169,5 +169,5 @@ position = Vector2(280, -50)
 position = Vector2(284, 100)
 
 [connection signal="body_entered" from="Doors/Exit" to="Doors/Exit" method="_on_body_entered"]
-[connection signal="body_entered" from="Doors/@Area2D@330551" to="Doors/@Area2D@330551" method="_on_body_entered"]
-[connection signal="body_entered" from="Doors/@Area2D@330552" to="Doors/@Area2D@330552" method="_on_body_entered"]
+[connection signal="body_entered" from="Doors/@Area2D@397186" to="Doors/@Area2D@397186" method="_on_body_entered"]
+[connection signal="body_entered" from="Doors/@Area2D@397187" to="Doors/@Area2D@397187" method="_on_body_entered"]

@@ -114,7 +114,6 @@ func entity_interactions() -> void:
 	for e in attack_area.get_overlapping_areas():
 		if e is Coin:
 			coins += e.value
-			print(coins)
 			if e.type == Coin.Type.MAGIC:
 				max_hp += COIN_HEALING
 				hp = max_hp

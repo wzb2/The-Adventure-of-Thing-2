@@ -16,4 +16,6 @@ func _ready() -> void:
 
 func start_level() -> void:
 	GameManager.game_mode = game_mode
+	FadeTransition.fade_out()
+	await FadeTransition.faded_out
 	get_tree().change_scene_to_packed(level)

@@ -10,5 +10,8 @@ func _on_body_entered(body: Node2D) -> void:
 			main_menu.get_children()[MainMenu.MAIN_INDEX].hide()
 			main_menu.get_children()[MainMenu.LEVEL_SELECT_INDEX].show()
 		
+		FadeTransition.fade_out()
+		get_tree().paused = true
+		await FadeTransition.faded_out
 		get_tree().change_scene_to_node.call_deferred(main_menu)
 		#get_tree().change_scene_to_file("res://main_menu/main_menu.tscn")
