@@ -106,7 +106,7 @@ grow_vertical = 2
 layout_mode = 2
 text = "Tutorial"
 script = ExtResource("2_d3a7t")
-level = ExtResource("4_6tl50")
+level_scene = ExtResource("4_6tl50")
 game_mode = 0
 metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
 
@@ -157,7 +157,7 @@ layout_mode = 2
 text = "1"
 script = ExtResource("2_d3a7t")
 level_name = "Bob"
-level = ExtResource("3_3shxk")
+level_scene = ExtResource("3_3shxk")
 metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
 
 [node name="LevelSelectButton2" type="Button" parent="LevelSelect/VBoxContainer/LevelSelectGrid" unique_id=1602402302]

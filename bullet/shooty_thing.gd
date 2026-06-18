@@ -9,7 +9,7 @@ const BULLET: PackedScene = preload("res://bullet/bullet.tscn")
 @export var speed: float = 1
 @export var damage: float = 1
 
-@export var chance: float = 0.06
+@export var chance: float = 0.08
 
 @onready var player: Player = get_tree().current_scene.player
 

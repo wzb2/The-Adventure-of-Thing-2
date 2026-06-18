@@ -3,7 +3,7 @@ extends Enemy
 class_name ContactMeleeEnemy
 
 @export var damage_chance: float = 0.2
-@export var damage_amount: float = 1
+@export var damage_amount: int = 1
 
 @export var knockback: float = 0.1
 

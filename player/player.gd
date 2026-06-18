@@ -6,20 +6,21 @@ const WALK_ANIMATION_THRESHOLD: float = 2
 const WALK_SPEED: float = 12
 const DAMPING: float = 0.8
 
-const COIN_HEALING: float = 50
+const COIN_HEALING: int = 50
 
-const MAX_STAMINA: float = 1000
-const MIN_ATTACK_STAMINA: float = 60
-const STAMINA_REGEN: float = 3
+const MAX_STAMINA: int = 1000
+const MIN_ATTACK_STAMINA: int = 60
+const STAMINA_REGEN: int = 3
+const STAMINA_USAGE: int = 50
 
 const ATTACK_SPEED: float = 6
 const ZOOMY_THRESHOLD: float = 125
 const BOUNCE_VELOCITY_THRESHOLD: float = 50
-const BOUNCE_VELOCITY_MULTIPLIER: float = 1.5
+const BOUNCE_VELOCITY_MULTIPLIER: float = 1
 
-const ATTACK_DAMAGE: float = 1
+const ATTACK_DAMAGE: int = 1
 
-const FIRE_DAMAGE: float = 1
+const FIRE_DAMAGE: int = 1
 
 const DARK_PARTICLE_OFFSET: float = 0.1723
 const ATTACK_PARTICLE_OFFSET: float = 0.0436
@@ -40,8 +41,6 @@ const FACE_LEFT_FRAME: int = 9
 @onready var camera_shake_timer: Timer = $CameraShakeTimer
 @onready var camera: Camera2D = $Camera2D
 
-@onready var level: Level = get_tree().current_scene
-
 var coins: int = 0
 var keys: int = 0
 
@@ -57,12 +56,12 @@ var shrouded: bool:
 	get():
 		return shroud > 0
 
-var max_hp: float = 100
-var hp: float = max_hp:
+var max_hp: int = 100
+var hp: int = max_hp:
 	set(val):
 		hp = max(val, 0)
 
-var stamina: float = MAX_STAMINA:
+var stamina: int = MAX_STAMINA:
 	set(val):
 		stamina = clamp(val, 0, MAX_STAMINA)
 
@@ -88,7 +87,7 @@ func movement() -> void:
 	velocity_without_floor += walk_vector
 	if Input.is_action_pressed("attack") and input_vector and stamina > MIN_ATTACK_STAMINA:
 		velocity_without_floor += walk_vector * ATTACK_SPEED
-		stamina -= 50
+		stamina -= STAMINA_USAGE
 	velocity_without_floor *= DAMPING
 	
 	var floor_slope: float = get_floor_slope()
@@ -166,11 +165,12 @@ func _process(_delta: float) -> void:
 				face_sprite.frame = FACE_DOWN_FRAME
 
 
-func damage(amount: float):
+func damage(amount: int):
 	hp -= amount
 
 
 func get_tilemap_data(data_layer_name: String) -> Variant:
+	var level: Level = get_tree().current_scene.level
 	var tilemap: TileMapLayer = level.tilemap
 	var map_pos: Vector2i = tilemap.local_to_map(tilemap.to_local(global_position))
 	var tile_data: TileData = tilemap.get_cell_tile_data(map_pos)

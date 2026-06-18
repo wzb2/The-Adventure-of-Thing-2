@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://dc52ie56ax8dg"]
 
-[ext_resource type="PackedScene" uid="uid://uda08v8jjsyb" path="res://player/player.tscn" id="1_7lnir"]
 [ext_resource type="Script" uid="uid://b4y4s1f1wsbfw" path="res://level/level.gd" id="1_qohg2"]
 [ext_resource type="Texture2D" uid="uid://bntut6mn5bre0" path="res://images/thing_spritesheet.png" id="2_5gx2l"]
 [ext_resource type="PackedScene" uid="uid://bh5looawvgpg5" path="res://door/door.tscn" id="4_44x8d"]
@@ -127,12 +126,9 @@ scenes/1/scene = ExtResource("4_44x8d")
 tile_size = Vector2i(8, 8)
 sources/0 = SubResource("TileSetScenesCollectionSource_ivpvi")
 
-[node name="Level" type="Node2D" unique_id=1103127514 node_paths=PackedStringArray("tilemap", "player")]
+[node name="Level" type="Node2D" unique_id=1103127514 node_paths=PackedStringArray("tilemap")]
 script = ExtResource("1_qohg2")
 tilemap = NodePath("TileMapLayer")
-player = NodePath("Player")
-
-[node name="Player" parent="." unique_id=1791713254 instance=ExtResource("1_7lnir")]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1058722327]
 z_index = -2
@@ -153,5 +149,5 @@ position = Vector2(9.595291, -61.907875)
 [node name="Turret" parent="." unique_id=433579134 instance=ExtResource("7_ivpvi")]
 position = Vector2(68, 6)
 
-[node name="BigSpiky2" parent="." unique_id=375693607 instance=ExtResource("8_cvfpj")]
+[node name="SuperSpiky" parent="." unique_id=375693607 instance=ExtResource("8_cvfpj")]
 position = Vector2(125, -2)

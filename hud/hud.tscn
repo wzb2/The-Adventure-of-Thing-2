@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cosbycgqdcuih"]
+
+[ext_resource type="Script" uid="uid://pjib33prnlbm" path="res://hud/hud.gd" id="1_6ca3a"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1968115240]
+script = ExtResource("1_6ca3a")
+
+[node name="Control" type="Control" parent="." unique_id=370363367]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -114.0
+offset_top = -87.0
+offset_right = 114.0
+offset_bottom = 87.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=670163845]
+layout_mode = 1
+offset_right = 82.0
+offset_bottom = 40.0
+
+[node name="HPLabel" type="Label" parent="Control/VBoxContainer" unique_id=1499694683]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "HP: 100"
+
+[node name="StaminaLabel" type="Label" parent="Control/VBoxContainer" unique_id=1257276627]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Stamina: 1000"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control" unique_id=1465420579]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -59.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="CoinsLabel" type="Label" parent="Control/VBoxContainer2" unique_id=1074860552]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Coins: 100"
+
+[node name="KeysLabel" type="Label" parent="Control/VBoxContainer2" unique_id=464130531]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Keys: 0"

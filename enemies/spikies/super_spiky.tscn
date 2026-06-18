@@ -17,12 +17,14 @@ size = Vector2(12, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wf0gg"]
 size = Vector2(16, 16)
 
-[node name="BigSpiky" type="CharacterBody2D" unique_id=2094328820 node_paths=PackedStringArray("sprite", "attack_area")]
+[node name="SuperSpiky" type="CharacterBody2D" unique_id=2094328820 node_paths=PackedStringArray("sprite", "attack_area")]
 motion_mode = 1
 script = ExtResource("1_fh2dw")
-damage_amount = 2.0
+damage_amount = 2
+knockback = 2.0
+bouncy = true
 drop_templates = Array[ExtResource("2_7hfs2")]([SubResource("Resource_m0xde")])
-hp = 5.0
+hp = 5
 sprite = NodePath("Sprite2D")
 attack_area = NodePath("Area2D")
 metadata/_custom_type_script = "uid://cli1l5k4d3imy"

@@ -9,9 +9,9 @@ class_name Enemy
 @export var bounce: float = 3
 @export var drop_templates: Array[DropTemplate]
 
-@export var hp: float = 1
+@export var hp: int = 1
 
-@export var immunity_ticks: int = 6
+@export var immunity_ticks: int = 12
 
 @export var sprite: Sprite2D
 
@@ -96,7 +96,7 @@ func can_see_player() -> bool:
 	return false
 
 
-func hit(damage: float) -> void:
+func hit(damage: int) -> void:
 	if not immune:
 		hp -= damage
 		remaining_immunity_ticks = immunity_ticks
