@@ -3,11 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://cosbycgqdcuih" path="res://hud/hud.tscn" id="1_07nfa"]
 [ext_resource type="PackedScene" uid="uid://uda08v8jjsyb" path="res://player/player.tscn" id="1_sw3g3"]
 [ext_resource type="Script" uid="uid://cg084lcd3ti7j" path="res://level/world.gd" id="1_tjjer"]
+[ext_resource type="PackedScene" uid="uid://cgm0xfh5feocb" path="res://end_screen/end_screen.tscn" id="4_nadbi"]
 
-[node name="World" type="Node2D" unique_id=2129893697 node_paths=PackedStringArray("player")]
+[node name="World" type="Node2D" unique_id=2129893697 node_paths=PackedStringArray("player", "end_screen")]
 script = ExtResource("1_tjjer")
 player = NodePath("Player")
+end_screen = NodePath("EndScreen")
 
 [node name="Player" parent="." unique_id=1791713254 instance=ExtResource("1_sw3g3")]
 
 [node name="HUD" parent="." unique_id=1968115240 instance=ExtResource("1_07nfa")]
+
+[node name="EndScreen" parent="." unique_id=38744203 instance=ExtResource("4_nadbi")]
+visible = false

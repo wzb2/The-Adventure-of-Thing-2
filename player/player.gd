@@ -41,6 +41,8 @@ const FACE_LEFT_FRAME: int = 9
 @onready var camera_shake_timer: Timer = $CameraShakeTimer
 @onready var camera: Camera2D = $Camera2D
 
+@onready var world: World = get_tree().current_scene
+
 var coins: int = 0
 var keys: int = 0
 
@@ -61,6 +63,7 @@ var hp: int = max_hp:
 	set(val):
 		hp = max(val, 0)
 
+
 var stamina: int = MAX_STAMINA:
 	set(val):
 		stamina = clamp(val, 0, MAX_STAMINA)
@@ -71,6 +74,9 @@ func _physics_process(_delta: float) -> void:
 	movement()
 	take_fire_damage()
 	entity_interactions()
+	
+	if hp == 0:
+		world.end_screen.end_game(false)
 	
 	attacking = velocity.length() > ZOOMY_THRESHOLD
 	stamina += STAMINA_REGEN
@@ -170,7 +176,7 @@ func damage(amount: int):
 
 
 func get_tilemap_data(data_layer_name: String) -> Variant:
-	var level: Level = get_tree().current_scene.level
+	var level: Level = world.level
 	var tilemap: TileMapLayer = level.tilemap
 	var map_pos: Vector2i = tilemap.local_to_map(tilemap.to_local(global_position))
 	var tile_data: TileData = tilemap.get_cell_tile_data(map_pos)

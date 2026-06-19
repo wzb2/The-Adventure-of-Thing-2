@@ -44,6 +44,125 @@ position = Vector2(280, -50)
 [node name="Spiky3" parent="." unique_id=192373988 instance=ExtResource("5_r2obh")]
 position = Vector2(284, 100)
 
+[node name="Label" type="Label" parent="." unique_id=867203342]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -43.0
+offset_right = 31.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 5
+text = "Use WASD or Dpad to move"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="." unique_id=968687559]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 28.0
+offset_top = -67.0
+offset_right = 130.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 5
+text = "Walk over these coins to collect them. Some are worth more than others. "
+autowrap_mode = 3
+
+[node name="Label3" type="Label" parent="." unique_id=1347050760]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 93.0
+offset_top = 10.0
+offset_right = 154.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 5
+text = "Avoid standing on fire for too long! "
+autowrap_mode = 3
+
+[node name="Label4" type="Label" parent="." unique_id=706541357]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 156.0
+offset_top = -117.0
+offset_right = 217.5
+offset_bottom = -98.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 5
+text = "This magic coin increases your health. "
+autowrap_mode = 3
+
+[node name="Label5" type="Label" parent="." unique_id=677006218]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 172.0
+offset_top = 21.0
+offset_right = 249.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 5
+text = "This door is locked. The other path might have a key. "
+autowrap_mode = 3
+
+[node name="Label6" type="Label" parent="." unique_id=1580560157]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = 21.0
+offset_right = 32.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 5
+text = "Press space or A/B on controller while moving to dash attack. (Watch your stamina!)"
+autowrap_mode = 3
+
+[node name="Label7" type="Label" parent="." unique_id=605620354]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 241.0
+offset_top = -121.0
+offset_right = 327.0
+offset_bottom = -113.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 5
+text = "One of these enemies has the key. "
+autowrap_mode = 3
+
 [connection signal="body_entered" from="Doors/Exit" to="Doors/Exit" method="_on_body_entered"]
-[connection signal="body_entered" from="Doors/@Area2D@153357" to="Doors/@Area2D@153357" method="_on_body_entered"]
-[connection signal="body_entered" from="Doors/@Area2D@153358" to="Doors/@Area2D@153358" method="_on_body_entered"]
+[connection signal="body_entered" from="Doors/@Area2D@273618" to="Doors/@Area2D@273618" method="_on_body_entered"]
+[connection signal="body_entered" from="Doors/@Area2D@273619" to="Doors/@Area2D@273619" method="_on_body_entered"]
