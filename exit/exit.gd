@@ -9,6 +9,9 @@ func _on_body_entered(body: Node2D) -> void:
 		if GameManager.game_mode == GameManager.GameMode.CAMPAIGN:
 			main_menu.get_children()[MainMenu.MAIN_INDEX].hide()
 			main_menu.get_children()[MainMenu.LEVEL_SELECT_INDEX].show()
+			
+			if GameManager.level == GameManager.levels_unlocked:
+				GameManager.levels_unlocked += 1
 		
 		FadeTransition.fade_out()
 		get_tree().paused = true
