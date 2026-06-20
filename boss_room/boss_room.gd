@@ -24,8 +24,8 @@ func _ready() -> void:
 	assert(is_instance_valid(boss) or need_empty_room_to_end, "No boss or end condition for boss fight")
 	set_collision_mask_value(1, false)
 	set_collision_mask_value(3, true)
-	open_in_doors()
-	close_out_doors()
+	open_in_doors(true)
+	close_out_doors(true)
 	
 func _physics_process(_delta: float) -> void:
 	if not started:
@@ -49,16 +49,18 @@ func _physics_process(_delta: float) -> void:
 
 
 
-func open_in_doors() -> void:
+func open_in_doors(mute: bool = false) -> void:
 	for d: BossRoomDoor in doors_in:
-		d.open()
-func close_in_doors() -> void:
-	for d: BossRoomDoor in doors_in:
-		d.close()
+		d.open(mute)
 		
-func open_out_doors() -> void:
+func close_in_doors(mute: bool = false) -> void:
+	for d: BossRoomDoor in doors_in:
+		d.close(mute)
+		
+func open_out_doors(mute: bool = false) -> void:
 	for d: BossRoomDoor in doors_out:
-		d.open()
-func close_out_doors() -> void:
+		d.open(mute)
+		
+func close_out_doors(mute: bool = false) -> void:
 	for d: BossRoomDoor in doors_out:
-		d.close()
+		d.close(mute)

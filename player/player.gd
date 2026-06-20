@@ -41,6 +41,14 @@ const FACE_LEFT_FRAME: int = 9
 @onready var camera_shake_timer: Timer = $CameraShakeTimer
 @onready var camera: Camera2D = $Camera2D
 
+@onready var boing_audio: AudioStreamPlayer2D = $BoingAudio
+@onready var bonk_audio: AudioStreamPlayer2D = $BonkAudio
+@onready var coin_audio: AudioStreamPlayer2D = $CoinAudio
+@onready var big_coin_audio: AudioStreamPlayer2D = $BigCoinAudio
+@onready var key_audio: AudioStreamPlayer2D = $KeyAudio
+@onready var hurt_audio: AudioStreamPlayer2D = $HurtAudio
+@onready var die_audio: AudioStreamPlayer2D = $DieAudio
+
 @onready var world: World = get_tree().current_scene
 
 var coins: int = 0
@@ -77,6 +85,7 @@ func _physics_process(_delta: float) -> void:
 	
 	if hp == 0:
 		world.end_screen.end_game(false)
+		die_audio.play()
 	
 	attacking = velocity.length() > ZOOMY_THRESHOLD
 	stamina += STAMINA_REGEN
@@ -94,6 +103,7 @@ func movement() -> void:
 	if Input.is_action_pressed("attack") and input_vector and stamina > MIN_ATTACK_STAMINA:
 		velocity_without_floor += walk_vector * ATTACK_SPEED
 		stamina -= STAMINA_USAGE
+		boing_audio.play()
 	velocity_without_floor *= DAMPING
 	
 	var floor_slope: float = get_floor_slope()
@@ -103,6 +113,7 @@ func movement() -> void:
 	var collide: bool = move_and_slide()
 	
 	if collide and velocity_without_floor.length() > BOUNCE_VELOCITY_THRESHOLD:
+		bonk_audio.play()
 		var bounce_vector: Vector2 = get_last_slide_collision().get_normal().rotated(atan(floor_slope))
 		var bounced_vel: Vector2 = velocity_without_floor.bounce(bounce_vector)
 		velocity_without_floor = bounced_vel * BOUNCE_VELOCITY_MULTIPLIER
@@ -122,15 +133,19 @@ func entity_interactions() -> void:
 			if e.type == Coin.Type.MAGIC:
 				max_hp += COIN_HEALING
 				hp = max_hp
+				big_coin_audio.play()
+			else:
+				coin_audio.play()
 			e.queue_free()
 		elif e is Key:
 			keys += 1
 			e.queue_free()
+			key_audio.play()
 
 
 func take_fire_damage() -> void:
 	if randf() < get_floor_fire_chance():
-		hp -= FIRE_DAMAGE
+		damage(FIRE_DAMAGE)
 
 
 func _process(_delta: float) -> void:
@@ -173,6 +188,7 @@ func _process(_delta: float) -> void:
 
 func damage(amount: int):
 	hp -= amount
+	hurt_audio.play()
 
 
 func get_tilemap_data(data_layer_name: String) -> Variant:

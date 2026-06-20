@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://uda08v8jjsyb"]
 
 [ext_resource type="Script" uid="uid://6nuci7xasql1" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="AudioStream" uid="uid://c65ktpkrhreaj" path="res://audio/boing.wav" id="3_g1dw6"]
 [ext_resource type="Texture2D" uid="uid://bntut6mn5bre0" path="res://images/thing_spritesheet.png" id="3_yw30f"]
+[ext_resource type="AudioStream" uid="uid://cdo02twcupn8d" path="res://audio/bonk.wav" id="4_yw30f"]
+[ext_resource type="AudioStream" uid="uid://j2f63f4sikdw" path="res://audio/coin.wav" id="5_g6k8r"]
+[ext_resource type="AudioStream" uid="uid://cyfllum0pf4dx" path="res://audio/big_coin.wav" id="6_boad6"]
+[ext_resource type="AudioStream" uid="uid://mst7a5x8fups" path="res://audio/prick.wav" id="7_boad6"]
+[ext_resource type="AudioStream" uid="uid://mk372hupbnsd" path="res://audio/key.wav" id="7_rgyib"]
+[ext_resource type="AudioStream" uid="uid://pdb5nf1s77jb" path="res://audio/die.wav" id="9_hg6s5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rkbax"]
 size = Vector2(6, 4)
@@ -115,5 +122,27 @@ shape = SubResource("RectangleShape2D_g1dw6")
 [node name="CameraShakeTimer" type="Timer" parent="." unique_id=972452243]
 wait_time = 0.1
 one_shot = true
+
+[node name="BoingAudio" type="AudioStreamPlayer2D" parent="." unique_id=106427008]
+stream = ExtResource("3_g1dw6")
+
+[node name="BonkAudio" type="AudioStreamPlayer2D" parent="." unique_id=1348758117]
+stream = ExtResource("4_yw30f")
+
+[node name="CoinAudio" type="AudioStreamPlayer2D" parent="." unique_id=423734787]
+stream = ExtResource("5_g6k8r")
+
+[node name="BigCoinAudio" type="AudioStreamPlayer2D" parent="." unique_id=1619085441]
+stream = ExtResource("6_boad6")
+
+[node name="KeyAudio" type="AudioStreamPlayer2D" parent="." unique_id=266273968]
+stream = ExtResource("7_rgyib")
+
+[node name="HurtAudio" type="AudioStreamPlayer2D" parent="." unique_id=1018959118]
+stream = ExtResource("7_boad6")
+
+[node name="DieAudio" type="AudioStreamPlayer2D" parent="." unique_id=898360185]
+process_mode = 3
+stream = ExtResource("9_hg6s5")
 
 [connection signal="timeout" from="CameraShakeTimer" to="." method="_on_camera_shake_timer_timeout"]

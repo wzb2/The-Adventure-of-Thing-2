@@ -21,6 +21,12 @@ class_name Enemy
 ## used for pushing by default
 @export var attack_area: Area2D
 
+@export var hurt_audio_stream: AudioStream
+@export var die_audio_stream: AudioStream = preload("res://audio/kill.wav")
+
+var hurt_audio: AudioStreamPlayer2D
+var die_audio: AudioStreamPlayer2D
+
 @onready var raycast_to_player: RayCast2D = RayCast2D.new()
 @onready var player: Player = get_tree().current_scene.player
 
@@ -50,6 +56,16 @@ func _ready() -> void:
 	if has_key:
 		drop_templates.append(preload("res://drop_templates/key_drop.tres"))
 	
+	if hurt_audio_stream:
+		hurt_audio = AudioStreamPlayer2D.new()
+		hurt_audio.stream = hurt_audio_stream
+		add_sibling.call_deferred(hurt_audio)
+	if die_audio_stream:
+		die_audio = AudioStreamPlayer2D.new()
+		die_audio.stream = die_audio_stream
+		add_sibling.call_deferred(die_audio)
+		
+	
 
 func _physics_process(_delta: float) -> void:
 	if tilemap_load_ticks > 0:
@@ -64,6 +80,12 @@ func _physics_process(_delta: float) -> void:
 			if drop_templates:
 				for i: DropTemplate in drop_templates:
 					i.activate(self)
+			if die_audio:
+				die_audio.global_position = global_position
+				die_audio.play()
+				die_audio.finished.connect(die_audio.queue_free)
+			if hurt_audio:
+				hurt_audio.queue_free()
 			queue_free()
 	
 	if attack_area:
@@ -102,6 +124,9 @@ func hit(damage: int) -> void:
 		remaining_immunity_ticks = immunity_ticks
 		if bouncy:
 			player.velocity_without_floor *= -bounce
+		if hurt_audio:
+			hurt_audio.global_position = global_position
+			hurt_audio.play()
 
 
 func move_and_bounce() -> bool:

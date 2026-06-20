@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://deli4sq6aid7k" path="res://drop_templates/coin_template.gd" id="3_s1wiv"]
 [ext_resource type="Script" uid="uid://bcf4oi86xyate" path="res://drop_templates/coin_ring_template.gd" id="4_ung4u"]
 [ext_resource type="Script" uid="uid://7yw4kscefijt" path="res://bullet/shooty_thing.gd" id="6_s1wiv"]
+[ext_resource type="AudioStream" uid="uid://lpww4ucvt4fx" path="res://audio/shoot.wav" id="7_ung4u"]
 
 [sub_resource type="Resource" id="Resource_7kit7"]
 script = ExtResource("3_s1wiv")
@@ -51,7 +52,11 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1121949458]
 shape = SubResource("RectangleShape2D_kodyv")
 
-[node name="ShootyThing" type="Node2D" parent="." unique_id=1240495603]
+[node name="ShootyThing" type="Node2D" parent="." unique_id=1240495603 node_paths=PackedStringArray("shoot_audio")]
 script = ExtResource("6_s1wiv")
 speed = 4.0
+shoot_audio = NodePath("AudioStreamPlayer2D")
 metadata/_custom_type_script = "uid://7yw4kscefijt"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="ShootyThing" unique_id=643953232]
+stream = ExtResource("7_ung4u")

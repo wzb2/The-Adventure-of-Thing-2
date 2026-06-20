@@ -13,7 +13,7 @@ Dungeon game thing in Godot
 			- [x] Bounce
 		- [x] Can see player
 	- [x] Spiky
-	- [x Big spiky
+	- [x] Big spiky
 	- [x] Ranged
 		- [x] Projectile
 	- [x] Bosses

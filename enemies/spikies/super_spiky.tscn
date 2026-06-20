@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://hp2j7frl7ebi" path="res://drop_templates/stack_template.gd" id="3_fh2dw"]
 [ext_resource type="PackedScene" uid="uid://xi20ixlin57b" path="res://enemies/spikies/big_spiky.tscn" id="4_7hfs2"]
 [ext_resource type="Texture2D" uid="uid://b2hyy2dwy5o3h" path="res://images/super_spiky.png" id="5_fh2dw"]
+[ext_resource type="AudioStream" uid="uid://u0km0x4ebpp4" path="res://audio/boss_oof.wav" id="5_m0xde"]
+[ext_resource type="AudioStream" uid="uid://cdo02twcupn8d" path="res://audio/bonk.wav" id="6_wf36e"]
 
 [sub_resource type="Resource" id="Resource_m0xde"]
 script = ExtResource("3_fh2dw")
@@ -28,6 +30,8 @@ drop_templates = Array[ExtResource("2_7hfs2")]([SubResource("Resource_m0xde")])
 hp = 5
 sprite = NodePath("Sprite2D")
 attack_area = NodePath("Area2D")
+hurt_audio_stream = ExtResource("5_m0xde")
+die_audio_stream = ExtResource("6_wf36e")
 metadata/_custom_type_script = "uid://cli1l5k4d3imy"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775990967]

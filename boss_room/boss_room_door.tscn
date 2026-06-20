@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dxudyrbo106n0" path="res://boss_room/boss_room_door.gd" id="1_y6ajv"]
 [ext_resource type="Texture2D" uid="uid://bntut6mn5bre0" path="res://images/thing_spritesheet.png" id="2_tsdcm"]
+[ext_resource type="AudioStream" uid="uid://cdo02twcupn8d" path="res://audio/bonk.wav" id="3_s8woy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s8woy"]
 size = Vector2(8, 8)
@@ -16,4 +17,7 @@ shape = SubResource("RectangleShape2D_s8woy")
 texture = ExtResource("2_tsdcm")
 hframes = 16
 vframes = 16
-frame = 6
+frame = 72
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=238232243]
+stream = ExtResource("3_s8woy")

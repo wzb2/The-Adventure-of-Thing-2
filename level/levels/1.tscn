@@ -50,21 +50,27 @@ shape = SubResource("RectangleShape2D_mc30l")
 
 [node name="BossRoomDoor" parent="BossRoom" unique_id=34155885 instance=ExtResource("9_w6483")]
 position = Vector2(132, -12)
+rotation = 1.5707964
 
 [node name="BossRoomDoor2" parent="BossRoom" unique_id=1034729490 instance=ExtResource("9_w6483")]
 position = Vector2(132, -4)
+rotation = 1.5707964
 
 [node name="BossRoomDoor3" parent="BossRoom" unique_id=353253535 instance=ExtResource("9_w6483")]
 position = Vector2(132, 4)
+rotation = 1.5707964
 
 [node name="BossRoomDoor4" parent="BossRoom" unique_id=2040237300 instance=ExtResource("9_w6483")]
 position = Vector2(364, -12)
+rotation = 1.5707964
 
 [node name="BossRoomDoor5" parent="BossRoom" unique_id=2140140237 instance=ExtResource("9_w6483")]
 position = Vector2(364, -4)
+rotation = 1.5707964
 
 [node name="BossRoomDoor6" parent="BossRoom" unique_id=1678942433 instance=ExtResource("9_w6483")]
 position = Vector2(364, 4)
+rotation = 1.5707964
 
 [node name="SuperSpiky" parent="BossRoom" unique_id=375693607 instance=ExtResource("8_cvfpj")]
 position = Vector2(249, -5)
