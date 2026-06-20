@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://birjcax1wpxex"]
+
+[ext_resource type="Script" uid="uid://dxudyrbo106n0" path="res://boss_room/boss_room_door.gd" id="1_y6ajv"]
+[ext_resource type="Texture2D" uid="uid://bntut6mn5bre0" path="res://images/thing_spritesheet.png" id="2_tsdcm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s8woy"]
+size = Vector2(8, 8)
+
+[node name="BossRoomDoor" type="StaticBody2D" unique_id=34155885]
+script = ExtResource("1_y6ajv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1618123099]
+shape = SubResource("RectangleShape2D_s8woy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1002752276]
+texture = ExtResource("2_tsdcm")
+hframes = 16
+vframes = 16
+frame = 6

@@ -1,6 +1,7 @@
 extends ContactMeleeEnemy
 
-@export var view_range: float = 75
+@export var notice_range: float = 75
+@export var follow_range: float = 75
 @export var speed: float = 4
 @export var damping: float = 0.8
 
@@ -13,13 +14,13 @@ func _physics_process(_delta: float) -> void:
 	
 	match current_state:
 		State.IDLE:
-			if global_position.distance_to(player.global_position) < view_range:
+			if global_position.distance_to(player.global_position) < notice_range:
 				if can_see_player():
 					current_state = State.FOLLOWING
 					
 		State.FOLLOWING:
 			velocity += global_position.direction_to(player.global_position) * speed
-			if global_position.distance_to(player.global_position) > view_range:
+			if global_position.distance_to(player.global_position) > follow_range:
 				current_state = State.IDLE
 	
 	velocity *= damping

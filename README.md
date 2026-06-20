@@ -2,33 +2,38 @@
 Dungeon game thing in Godot
 
 # ToDo
-- [ ] Player
-	- [ ] Move and attack and bounce
-	- [ ] HP and stamina
+- [x] Player
+	- [x] Move and attack and bounce
+	- [x] HP and stamina
 	
-- [ ] Enemies
-	- [ ] Base class
-		- [ ] Hurt Box
-			- [ ] Pass through
-			- [ ] Bounce
-		- [ ] Can see player
-	- [ ] Spiky
-	- [ ] Big spiky
-	- [ ] Ranged
-		- [ ] Projectile
-	- [ ] Bosses
+- [x] Enemies
+	- [x] Base class
+		- [x] Hurt Box
+			- [x] Pass through
+			- [x] Bounce
+		- [x] Can see player
+	- [x] Spiky
+	- [x Big spiky
+	- [x] Ranged
+		- [x] Projectile
+	- [x] Bosses
 		
 - [ ] Dungeon
-	- [ ] Fire and goo tiles
-	- [ ] Door
-		- [ ] Keys
+	- [x] Fire tiles
+	- [ ] Goo tiles
+	- [x] Door
+		- [x] Keys
 	- [ ] Animation
 	
-- [ ] Coins
-- [ ] Win and Die
+- [x] Coins
+- [ ] Stamina orb drop
+- [x] Win and Die
 - [ ] Pause menu
-- [ ] Main menu
-	- [ ] Level select
+- [x] Main menu
+	- [x] Level select
 	- [ ] Settings
+		- [ ] Keybinds
 - [ ] Randomly generated dungeon
 - [ ] Shop and upgrades
+- [ ] Multiplayer
+- [ ] Mobile

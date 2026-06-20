@@ -35,7 +35,7 @@ grow_vertical = 2
 [node name="WinContainer" type="VBoxContainer" parent="Panel/VBoxContainer" unique_id=1893476266]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Panel/VBoxContainer/WinContainer" unique_id=495077619]
+[node name="WinLabel" type="Label" parent="Panel/VBoxContainer/WinContainer" unique_id=495077619]
 layout_mode = 2
 text = "Level Complete!"
 horizontal_alignment = 1
@@ -48,7 +48,7 @@ horizontal_alignment = 1
 [node name="DieContainer" type="VBoxContainer" parent="Panel/VBoxContainer" unique_id=1376788684]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Panel/VBoxContainer/DieContainer" unique_id=2011726949]
+[node name="DieLabel" type="Label" parent="Panel/VBoxContainer/DieContainer" unique_id=2011726949]
 layout_mode = 2
 text = "Game Over!"
 horizontal_alignment = 1
