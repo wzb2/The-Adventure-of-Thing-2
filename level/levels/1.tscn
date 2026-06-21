@@ -3,15 +3,6 @@
 [ext_resource type="Script" uid="uid://b4y4s1f1wsbfw" path="res://level/level.gd" id="1_qohg2"]
 [ext_resource type="TileSet" uid="uid://t227nk5k0p0l" path="res://level/tile_sets/main_tileset.tres" id="2_5pdna"]
 [ext_resource type="TileSet" uid="uid://cjy0bjhu0nsj2" path="res://level/tile_sets/doors_tileset.tres" id="3_5pdna"]
-[ext_resource type="PackedScene" uid="uid://kpais611avgo" path="res://enemies/spikies/spiky.tscn" id="4_vkbyq"]
-[ext_resource type="PackedScene" uid="uid://xi20ixlin57b" path="res://enemies/spikies/big_spiky.tscn" id="5_ktfr2"]
-[ext_resource type="PackedScene" uid="uid://vwi7rcpp4rcw" path="res://enemies/turret/turret.tscn" id="7_ivpvi"]
-[ext_resource type="PackedScene" uid="uid://bceum8plvqvmc" path="res://enemies/spikies/super_spiky.tscn" id="8_cvfpj"]
-[ext_resource type="Script" uid="uid://dbh8n5h1muy4x" path="res://boss_room/boss_room.gd" id="8_w6483"]
-[ext_resource type="PackedScene" uid="uid://birjcax1wpxex" path="res://boss_room/boss_room_door.tscn" id="9_w6483"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mc30l"]
-size = Vector2(224, 112)
 
 [node name="Level" type="Node2D" unique_id=1103127514 node_paths=PackedStringArray("tilemap")]
 script = ExtResource("1_qohg2")
@@ -25,54 +16,5 @@ tile_set = ExtResource("2_5pdna")
 [node name="Doors" type="TileMapLayer" parent="." unique_id=1453247102]
 tile_map_data = PackedByteArray("AAANAP//AAAAAAAAAQACAAUAAAAAAAAAAgA=")
 tile_set = ExtResource("3_5pdna")
-
-[node name="Spiky" parent="." unique_id=2094328820 instance=ExtResource("4_vkbyq")]
-position = Vector2(68, -25)
-has_key = true
-
-[node name="BigSpiky" parent="." unique_id=1046163521 instance=ExtResource("5_ktfr2")]
-position = Vector2(9.595291, -61.907875)
-
-[node name="Turret" parent="." unique_id=433579134 instance=ExtResource("7_ivpvi")]
-position = Vector2(89, 22)
-
-[node name="BossRoom" type="Area2D" parent="." unique_id=1399865381 node_paths=PackedStringArray("doors_in", "doors_out", "start_node")]
-script = ExtResource("8_w6483")
-doors_in = [NodePath("BossRoomDoor"), NodePath("BossRoomDoor2"), NodePath("BossRoomDoor3")]
-doors_out = [NodePath("BossRoomDoor4"), NodePath("BossRoomDoor5"), NodePath("BossRoomDoor6")]
-start_node = NodePath("SuperSpiky")
-need_empty_room_to_end = true
-metadata/_custom_type_script = "uid://dbh8n5h1muy4x"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BossRoom" unique_id=1542631050]
-position = Vector2(248, -8)
-shape = SubResource("RectangleShape2D_mc30l")
-
-[node name="BossRoomDoor" parent="BossRoom" unique_id=34155885 instance=ExtResource("9_w6483")]
-position = Vector2(132, -12)
-rotation = 1.5707964
-
-[node name="BossRoomDoor2" parent="BossRoom" unique_id=1034729490 instance=ExtResource("9_w6483")]
-position = Vector2(132, -4)
-rotation = 1.5707964
-
-[node name="BossRoomDoor3" parent="BossRoom" unique_id=353253535 instance=ExtResource("9_w6483")]
-position = Vector2(132, 4)
-rotation = 1.5707964
-
-[node name="BossRoomDoor4" parent="BossRoom" unique_id=2040237300 instance=ExtResource("9_w6483")]
-position = Vector2(364, -12)
-rotation = 1.5707964
-
-[node name="BossRoomDoor5" parent="BossRoom" unique_id=2140140237 instance=ExtResource("9_w6483")]
-position = Vector2(364, -4)
-rotation = 1.5707964
-
-[node name="BossRoomDoor6" parent="BossRoom" unique_id=1678942433 instance=ExtResource("9_w6483")]
-position = Vector2(364, 4)
-rotation = 1.5707964
-
-[node name="SuperSpiky" parent="BossRoom" unique_id=375693607 instance=ExtResource("8_cvfpj")]
-position = Vector2(249, -5)
 
 [connection signal="body_entered" from="Doors/Exit" to="Doors/Exit" method="_on_body_entered"]

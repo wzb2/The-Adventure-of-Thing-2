@@ -36,9 +36,11 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="WinLabel" type="Label" parent="Panel/VBoxContainer/WinContainer" unique_id=495077619]
+custom_minimum_size = Vector2(180, 10)
 layout_mode = 2
 text = "Level Complete!"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="CoinsLabel" type="Label" parent="Panel/VBoxContainer/WinContainer" unique_id=2127613822]
 layout_mode = 2
@@ -49,9 +51,11 @@ horizontal_alignment = 1
 layout_mode = 2
 
 [node name="DieLabel" type="Label" parent="Panel/VBoxContainer/DieContainer" unique_id=2011726949]
+custom_minimum_size = Vector2(180, 10)
 layout_mode = 2
 text = "Game Over!"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="ReturnButton" type="Button" parent="Panel/VBoxContainer" unique_id=1058189549]
 layout_mode = 2

@@ -12,24 +12,28 @@ class_name EndScreen
 
 
 func end_game(win: bool) -> void:
-	if GameManager.game_mode == GameManager.GameMode.CAMPAIGN:
-		if GameManager.level == GameManager.levels_unlocked:
-					GameManager.levels_unlocked += 1
-	
 	get_tree().paused = true
-
-	FadeTransition.fade_out(2)
-	await FadeTransition.faded_out
 	
 	if win:
+		if GameManager.game_mode == GameManager.GameMode.CAMPAIGN:
+			if GameManager.level == GameManager.levels_unlocked:
+						GameManager.levels_unlocked += 1
 		win_container.show()
 		die_container.hide()
 		if GameManager.game_mode == GameManager.GameMode.TUTORIAL:
 			win_label.text = "Tutorial Complete!"
+		elif GameManager.game_mode == GameManager.GameMode.RUN:
+			if len(GameManager.level_list) != GameManager.levels_completed:
+				win_label.text = "Run Complete! Play campaign mode to unlock more levels. "
+			else:
+				win_label.text = "Run Complete!"
 		coins_label.text = "Coins: " + str(player.coins)
 	else:
 		die_container.show()
 		win_container.hide()
+	
+	FadeTransition.fade_out(2)
+	await FadeTransition.faded_out
 	show()
 
 

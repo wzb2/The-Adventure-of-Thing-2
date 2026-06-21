@@ -5,25 +5,26 @@ class_name LevelSelectButton
 
 const WORLD: PackedScene = preload("uid://bs1ytvi4x25i3")
 
-@export var campaign: bool = true
-
 @export var level_name: String
 
 @export var level_scene: PackedScene
 
 @export var game_mode: GameManager.GameMode = GameManager.GameMode.CAMPAIGN
 
-@onready var level_number: int = get_index() + 1
+@onready var campaign_level_number: int = get_index() + 1
 
 func _ready() -> void:
 	if not text:
-		text = str(level_number)
+		text = str(campaign_level_number)
 	pressed.connect(start_level)
 
 func start_level() -> void:
 	GameManager.game_mode = game_mode
-	if campaign:
-		GameManager.level = level_number
+	if GameManager.game_mode == GameManager.GameMode.CAMPAIGN:
+		GameManager.level = campaign_level_number
+	if GameManager.game_mode == GameManager.GameMode.RUN:
+		GameManager.level = 1
+		
 	FadeTransition.fade_out()
 	await FadeTransition.faded_out
 	var world: World = WORLD.instantiate()

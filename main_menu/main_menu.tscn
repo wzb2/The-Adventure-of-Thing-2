@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cmdbx54xg4d8j" path="res://main_menu/level_select_button.gd" id="2_d3a7t"]
 [ext_resource type="PackedScene" uid="uid://dc52ie56ax8dg" path="res://level/levels/1.tscn" id="3_3shxk"]
 [ext_resource type="PackedScene" uid="uid://c0ynhhand3bry" path="res://level/levels/tutorial.tscn" id="4_6tl50"]
+[ext_resource type="PackedScene" uid="uid://dri7opicmwti" path="res://level/levels/2.tscn" id="6_6tl50"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=181776443]
 script = ExtResource("1_oa53l")
@@ -106,7 +107,6 @@ grow_vertical = 2
 layout_mode = 2
 text = "Tutorial"
 script = ExtResource("2_d3a7t")
-campaign = false
 level_scene = ExtResource("4_6tl50")
 game_mode = 0
 metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
@@ -117,6 +117,14 @@ text = "Campaign"
 script = ExtResource("2_3f7m4")
 parent_screen = NodePath("../..")
 to = NodePath("../../../LevelSelect")
+metadata/_custom_type_script = "uid://1cvmbsagkh7c"
+
+[node name="RunButton" type="Button" parent="ModeSelect/VBoxContainer" unique_id=1140070224 node_paths=PackedStringArray("parent_screen", "to")]
+layout_mode = 2
+text = "Run"
+script = ExtResource("2_3f7m4")
+parent_screen = NodePath("../..")
+to = NodePath("../../../RunMenu")
 metadata/_custom_type_script = "uid://1cvmbsagkh7c"
 
 [node name="BackButton" type="Button" parent="ModeSelect/VBoxContainer" unique_id=466764869 node_paths=PackedStringArray("parent_screen", "to")]
@@ -165,9 +173,48 @@ metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
 layout_mode = 2
 text = "2"
 script = ExtResource("2_d3a7t")
+level_scene = ExtResource("6_6tl50")
 metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
 
 [node name="BackButton" type="Button" parent="LevelSelect/VBoxContainer" unique_id=2038499100 node_paths=PackedStringArray("parent_screen", "to")]
+layout_mode = 2
+text = "Back"
+script = ExtResource("2_3f7m4")
+parent_screen = NodePath("../..")
+to = NodePath("../../../ModeSelect")
+metadata/_custom_type_script = "uid://1cvmbsagkh7c"
+
+[node name="RunMenu" type="Panel" parent="." unique_id=1635652852]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RunMenu" unique_id=1189782230]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -50.5
+offset_right = 35.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RunButton" type="Button" parent="RunMenu/VBoxContainer" unique_id=1512397445]
+layout_mode = 2
+text = "Campaign Levels"
+script = ExtResource("2_d3a7t")
+level_scene = ExtResource("3_3shxk")
+game_mode = 2
+metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
+
+[node name="BackButton" type="Button" parent="RunMenu/VBoxContainer" unique_id=361721217 node_paths=PackedStringArray("parent_screen", "to")]
 layout_mode = 2
 text = "Back"
 script = ExtResource("2_3f7m4")
