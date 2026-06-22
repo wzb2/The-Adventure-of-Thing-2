@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://dcjtdqxg3n2wc" path="res://main_menu/main_menu.gd" id="1_oa53l"]
 [ext_resource type="Script" uid="uid://1cvmbsagkh7c" path="res://main_menu/navigation_button.gd" id="2_3f7m4"]
 [ext_resource type="Script" uid="uid://cmdbx54xg4d8j" path="res://main_menu/level_select_button.gd" id="2_d3a7t"]
-[ext_resource type="PackedScene" uid="uid://dc52ie56ax8dg" path="res://level/levels/1.tscn" id="3_3shxk"]
+[ext_resource type="PackedScene" uid="uid://dc52ie56ax8dg" path="res://level/levels/2.tscn" id="3_3shxk"]
 [ext_resource type="PackedScene" uid="uid://c0ynhhand3bry" path="res://level/levels/tutorial.tscn" id="4_6tl50"]
-[ext_resource type="PackedScene" uid="uid://dri7opicmwti" path="res://level/levels/2.tscn" id="6_6tl50"]
+[ext_resource type="PackedScene" uid="uid://dri7opicmwti" path="res://level/levels/1.tscn" id="6_6tl50"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=181776443]
 script = ExtResource("1_oa53l")
@@ -166,14 +166,14 @@ layout_mode = 2
 text = "1"
 script = ExtResource("2_d3a7t")
 level_name = "Bob"
-level_scene = ExtResource("3_3shxk")
+level_scene = ExtResource("6_6tl50")
 metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
 
 [node name="LevelSelectButton2" type="Button" parent="LevelSelect/VBoxContainer/LevelSelectGrid" unique_id=1602402302]
 layout_mode = 2
 text = "2"
 script = ExtResource("2_d3a7t")
-level_scene = ExtResource("6_6tl50")
+level_scene = ExtResource("3_3shxk")
 metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
 
 [node name="BackButton" type="Button" parent="LevelSelect/VBoxContainer" unique_id=2038499100 node_paths=PackedStringArray("parent_screen", "to")]
@@ -210,7 +210,7 @@ grow_vertical = 2
 layout_mode = 2
 text = "Campaign Levels"
 script = ExtResource("2_d3a7t")
-level_scene = ExtResource("3_3shxk")
+level_scene = ExtResource("6_6tl50")
 game_mode = 2
 metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
 
