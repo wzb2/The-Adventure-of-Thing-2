@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://dc52ie56ax8dg" path="res://level/levels/2.tscn" id="3_3shxk"]
 [ext_resource type="PackedScene" uid="uid://c0ynhhand3bry" path="res://level/levels/tutorial.tscn" id="4_6tl50"]
 [ext_resource type="PackedScene" uid="uid://dri7opicmwti" path="res://level/levels/1.tscn" id="6_6tl50"]
+[ext_resource type="PackedScene" uid="uid://dn1ll8323ihmc" path="res://level/levels/3.tscn" id="7_t6bnd"]
+[ext_resource type="PackedScene" uid="uid://cladsj3enqe3y" path="res://level/levels/4.tscn" id="8_ia84y"]
+[ext_resource type="PackedScene" uid="uid://by5eyk85mbwsc" path="res://level/levels/5.tscn" id="9_6at21"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=181776443]
 script = ExtResource("1_oa53l")
@@ -174,6 +177,27 @@ layout_mode = 2
 text = "2"
 script = ExtResource("2_d3a7t")
 level_scene = ExtResource("3_3shxk")
+metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
+
+[node name="LevelSelectButton4" type="Button" parent="LevelSelect/VBoxContainer/LevelSelectGrid" unique_id=1386695242]
+layout_mode = 2
+text = "3"
+script = ExtResource("2_d3a7t")
+level_scene = ExtResource("7_t6bnd")
+metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
+
+[node name="LevelSelectButton3" type="Button" parent="LevelSelect/VBoxContainer/LevelSelectGrid" unique_id=765091229]
+layout_mode = 2
+text = "4"
+script = ExtResource("2_d3a7t")
+level_scene = ExtResource("8_ia84y")
+metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
+
+[node name="LevelSelectButton5" type="Button" parent="LevelSelect/VBoxContainer/LevelSelectGrid" unique_id=1190341720]
+layout_mode = 2
+text = "5"
+script = ExtResource("2_d3a7t")
+level_scene = ExtResource("9_6at21")
 metadata/_custom_type_script = "uid://cmdbx54xg4d8j"
 
 [node name="BackButton" type="Button" parent="LevelSelect/VBoxContainer" unique_id=2038499100 node_paths=PackedStringArray("parent_screen", "to")]

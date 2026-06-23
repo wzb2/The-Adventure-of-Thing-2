@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bntut6mn5bre0" path="res://images/thing_spritesheet.png" id="1_plcny"]
 [ext_resource type="Script" uid="uid://c8nqfhj8sb6hi" path="res://door/door.gd" id="1_rdd60"]
+[ext_resource type="AudioStream" uid="uid://cdo02twcupn8d" path="res://audio/bonk.wav" id="3_08xnr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rdd60"]
 size = Vector2(8, 8)
@@ -27,5 +28,9 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2125731088]
 shape = SubResource("RectangleShape2D_plcny")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1904109232]
+stream = ExtResource("3_08xnr")
+pitch_scale = 1.6
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

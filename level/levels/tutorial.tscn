@@ -135,15 +135,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -34.0
-offset_top = 21.0
-offset_right = 32.0
-offset_bottom = 51.0
+offset_left = -40.0
+offset_top = 20.0
+offset_right = 39.0
+offset_bottom = 52.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/line_spacing = 0
 theme_override_font_sizes/font_size = 5
-text = "Press space or A/B on controller while moving to dash attack. (Watch your stamina!)"
+text = "Press space or A/B on controller while moving to dash attack. You can hold the button to dash further. (Watch your stamina!)"
 autowrap_mode = 3
 
 [node name="Label7" type="Label" parent="." unique_id=605620354]
@@ -164,5 +164,5 @@ text = "One of these enemies has the key. "
 autowrap_mode = 3
 
 [connection signal="body_entered" from="Doors/Exit" to="Doors/Exit" method="_on_body_entered"]
-[connection signal="body_entered" from="Doors/@Area2D@285587" to="Doors/@Area2D@285587" method="_on_body_entered"]
-[connection signal="body_entered" from="Doors/@Area2D@285588" to="Doors/@Area2D@285588" method="_on_body_entered"]
+[connection signal="body_entered" from="Doors/@Area2D@663869" to="Doors/@Area2D@663869" method="_on_body_entered"]
+[connection signal="body_entered" from="Doors/@Area2D@663870" to="Doors/@Area2D@663870" method="_on_body_entered"]

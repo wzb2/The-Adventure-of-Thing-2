@@ -18,8 +18,8 @@ func _ready() -> void:
 	GameManager.level_list.clear()
 	for i: LevelSelectButton in level_select_grid.get_children():
 		GameManager.level_list.append(i.level_scene)
-		if not i.campaign_level_number <= GameManager.levels_unlocked:
-			i.disabled = true
+		#if not i.campaign_level_number <= GameManager.levels_unlocked:
+			#i.disabled = true
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
